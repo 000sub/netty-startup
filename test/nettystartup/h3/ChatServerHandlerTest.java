@@ -1,6 +1,7 @@
 package nettystartup.h3;
 
 import io.netty.channel.embedded.EmbeddedChannel;
+import org.junit.After;
 import org.junit.Before;
 import org.junit.Test;
 
@@ -23,6 +24,11 @@ public class ChatServerHandlerTest {
             helo = m;
         }
         nickname = helo.nickname;
+    }
+
+    @After
+    public void closeChannel() {
+        ch.close();
     }
 
     private ChatMessage writeAndRead(ChatMessage msg) {

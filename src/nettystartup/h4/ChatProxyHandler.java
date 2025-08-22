@@ -13,6 +13,8 @@ class ChatProxyHandler extends SimpleChannelInboundHandler<ChatMessage> {
 
     @Override
     protected void channelRead0(ChannelHandlerContext ctx, ChatMessage msg) throws Exception {
-
+        if (wsChannel.isActive()) {
+            wsChannel.writeAndFlush(msg);
+        }
     }
 }
